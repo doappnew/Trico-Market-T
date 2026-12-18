@@ -1,0 +1,13 @@
+{
+  "name": "tricot-market",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm --prefix web ci && npm --prefix web run build && npm --prefix server ci --omit=dev",
+    "start": "npm --prefix server start",
+    "migrate": "npm --prefix server run migrate",
+    "seed": "npm --prefix server run seed",
+    "test": "npm --prefix server test"
+  }
+}

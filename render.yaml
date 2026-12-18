@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: tricot-market
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_SSL
+        value: "true"
+      - key: PI_NETWORK
+        value: testnet
+      - key: DATABASE_URL
+        sync: false
+      - key: PI_API_KEY
+        sync: false
+      - key: PI_VALIDATION_KEY
+        sync: false
+      - key: ADMIN_PI_USERNAMES
+        sync: false
