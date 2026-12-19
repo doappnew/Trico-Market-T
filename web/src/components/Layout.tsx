@@ -87,7 +87,7 @@ function Footer(): JSX.Element {
           {!settings.contactPhone && !settings.contactEmail && !settings.contactAddress && <p className="text-linen-300">Écrivez-nous via une demande de devis.</p>}
         </div>
         <div className="text-sm"><p className="mb-2 font-semibold text-linen-50">Explorer</p>
-          <ul className="space-y-1"><li><Link to="/learn" className="hover:text-ochre-300">Atelier de formation</Link></li><li><Link to="/marketing" className="hover:text-ochre-300">Offres et actualités</Link></li><li><Link to="/shop" className="hover:text-ochre-300">Boutique</Link></li><li><Link to="/services" className="hover:text-ochre-300">Prestations</Link></li>
+          <ul className="space-y-1"><li><Link to="/learn" className="hover:text-ochre-300">Atelier de formation</Link></li><li><Link to="/marketing" className="hover:text-ochre-300">Offres et actualités</Link></li><li><Link to="/shop" className="hover:text-ochre-300">Boutique</Link></li><li><Link to="/services" className="hover:text-ochre-300">Prestations</Link></li><li><Link to="/confidentialite" className="hover:text-ochre-300">Confidentialité</Link></li><li><Link to="/conditions" className="hover:text-ochre-300">Conditions d'utilisation</Link></li>
             {(user?.role === 'admin' || user?.role === 'trainer') && <li><Link to="/admin" className="text-ochre-300">Administration</Link></li>}</ul>
         </div>
       </div>

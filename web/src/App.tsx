@@ -10,6 +10,7 @@ import Marketing from './pages/Marketing';
 import { ServicesList, ServiceDetail, QuoteForm } from './pages/Services';
 import { Activities, QuoteDetail, OrderDetail } from './pages/Account';
 import { Profile, Notifications } from './pages/Profile';
+import { Privacy, Terms } from './pages/Legal';
 
 const Admin = lazy(() => import('./admin/Admin'));
 
@@ -28,6 +29,8 @@ export default function App() {
           <Route path="shop/:ref" element={<ProductDetail />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<RequireAuth><Checkout /></RequireAuth>} />
+          <Route path="confidentialite" element={<Privacy />} />
+          <Route path="conditions" element={<Terms />} />
           <Route path="marketing" element={<Marketing />} />
           <Route path="services" element={<ServicesList />} />
           <Route path="services/:ref" element={<ServiceDetail />} />
