@@ -25,7 +25,7 @@ test('catalogue public et droits admin', async () => {
   assert.equal((await t.call('GET', '/api/admin/stats', { token: alice })).status, 403);
   assert.equal((await t.call('GET', '/api/admin/stats')).status, 401);
   assert.equal((await t.call('GET', '/api/admin/stats', { token: admin })).status, 200);
-  assert.equal((await t.call('GET', '/api/settings/public')).data.appName, 'TRICOT-TISSAGE (T-2B)');
+  assert.equal((await t.call('GET', '/api/settings/public')).data.appName, 'TRICO-TISSAGE (T-2B)');
 });
 
 test('commande boutique : stock réservé, paiement vérifié, idempotence, pas de double paiement', async () => {

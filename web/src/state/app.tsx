@@ -14,7 +14,7 @@ type Ctx = {
   toasts: { id: number; msg: string; kind: string }[];
 };
 
-const DEFAULT_SETTINGS: Settings = { appName: 'TRICOT-TISSAGE (T-2B)', tagline: '', about: '', contactEmail: '', contactPhone: '', contactAddress: '', facebookUrl: '', whatsapp: '', quoteFeePi: '1' };
+const DEFAULT_SETTINGS: Settings = { appName: 'TRICO-TISSAGE (T-2B)', tagline: '', about: '', contactEmail: '', contactPhone: '', contactAddress: '', facebookUrl: '', whatsapp: '', quoteFeePi: '1' };
 const AppCtx = createContext<Ctx>(null as any);
 export const useApp = () => useContext(AppCtx);
 

@@ -1,7 +1,7 @@
-# TRICOT-TISSAGE (T-2B) : atelier de tissage, de tricotage et d'apprentissage sur Pi Network
+# TRICO-TISSAGE (T-2B) : atelier de tissage, de tricotage et d'apprentissage sur Pi Network
 
 Application web (React + Vite + TypeScript + Tailwind) et API (Node.js + Express + PostgreSQL) conçue pour le **Pi Browser**.
-Le nom affiché (« TRICOT-TISSAGE (T-2B) ») se change dans *Administration → Paramètres* (aucune modification de code).
+Le nom affiché (« TRICO-TISSAGE (T-2B) ») se change dans *Administration → Paramètres* (aucune modification de code).
 
 ## Ce que contient l'application
 - **Accueil** : carrousel défilant en haut (diapositives gérées depuis l'administration), présentation des activités, esplanade marketing (offres et actualités), formations récentes, créations, prestations.

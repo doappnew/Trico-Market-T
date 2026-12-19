@@ -17,7 +17,7 @@ export const sameAmount = (a, b) => Math.abs(Number(a) - Number(b)) < 1e-6;
 export const DEPARTMENTS = ['Alibori', 'Atacora', 'Atlantique', 'Borgou', 'Collines', 'Couffo', 'Donga', 'Littoral', 'Mono', 'Ouémé', 'Plateau', 'Zou'];
 
 export const DEFAULT_SETTINGS = {
-  appName: 'TRICOT-TISSAGE (T-2B)',
+  appName: 'TRICO-TISSAGE (T-2B)',
   tagline: 'Atelier de tissage, de tricotage et d\'apprentissage',
   about: 'Un atelier numérique où l\'on apprend, où l\'on crée et où l\'on commande des pièces textiles faites à la main.',
   contactEmail: '',
