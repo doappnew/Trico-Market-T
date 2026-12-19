@@ -40,6 +40,8 @@ export function createApp() {
     },
     frameguard: false, // remplacé par frame-ancestors (le Pi Browser peut intégrer l'app)
     crossOriginEmbedderPolicy: false,
+    crossOriginOpenerPolicy: false, // le Pi Browser doit pouvoir échanger avec la fenêtre de connexion Pi
+    originAgentCluster: false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   }));
   app.use(compression());

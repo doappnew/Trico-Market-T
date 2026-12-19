@@ -25,7 +25,8 @@ export const config = {
   piNetwork: env.PI_NETWORK || 'testnet', // 'testnet' | 'mainnet' (information affichée, le réseau dépend de l'app Pi)
   adminPiUsernames: (env.ADMIN_PI_USERNAMES || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean),
   allowDevLogin: !isProd && env.ALLOW_DEV_LOGIN === 'true',
-  disableCsp: env.DISABLE_CSP === 'true',
+  // La politique CSP stricte peut bloquer la fenêtre de connexion du Pi Browser : désactivée par défaut, activable avec ENABLE_CSP=true.
+  disableCsp: env.ENABLE_CSP !== 'true' || env.DISABLE_CSP === 'true',
   maxUploadBytes: Number(env.MAX_UPLOAD_BYTES || 5 * 1024 * 1024),
   unpaidOrderTtlMinutes: Number(env.UNPAID_ORDER_TTL_MINUTES || 120),
   webDist: env.WEB_DIST || path.resolve(here, '../../web/dist'),
