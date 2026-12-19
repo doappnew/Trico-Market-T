@@ -18,7 +18,7 @@ export const DEPARTMENTS = ['Alibori', 'Atacora', 'Atlantique', 'Borgou', 'Colli
 
 export const DEFAULT_SETTINGS = {
   appName: 'TRICO-TISSAGE (T-2B)',
-  tagline: 'Atelier de tissage, de tricotage et d\'apprentissage',
+  tagline: 'Le textile, notre passion !',
   about: 'Un atelier numérique où l\'on apprend, où l\'on crée et où l\'on commande des pièces textiles faites à la main.',
   contactEmail: '',
   contactPhone: '',

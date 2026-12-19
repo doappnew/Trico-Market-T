@@ -78,7 +78,7 @@ function Footer(): JSX.Element {
   return (
     <footer className="mt-10 bg-indigo-900 text-linen-200">
       <div className="container-x grid gap-8 py-10 md:grid-cols-3">
-        <div><Logo name={settings.appName} light /><p className="mt-3 text-sm text-linen-300">{settings.tagline}</p></div>
+        <div><Logo name={settings.appName} light big /><p className="mt-3 text-sm text-linen-300">{settings.tagline}</p></div>
         <div className="text-sm"><p className="mb-2 font-semibold text-linen-50">Contact</p>
           {settings.contactPhone && <p>{settings.contactPhone}</p>}
           {settings.contactEmail && <p>{settings.contactEmail}</p>}
