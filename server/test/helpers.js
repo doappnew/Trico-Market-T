@@ -85,7 +85,12 @@ export async function boot() {
   const server = await new Promise((r) => { const s = createApp().listen(0, () => r(s)); });
   const base = `http://127.0.0.1:${server.address().port}`;
 
-  async function call(method, path, { token, json, form } = {}) {
+  // Le catalogue exige une connexion Pi : les lectures du catalogue sans jeton explicite utilisent un lecteur connecté.
+  // `anon: true` force un appel sans connexion (pour vérifier le refus).
+  const CATALOGUE = /^\/api\/(categories|courses|products|services|promotions|testimonials)(\/|\?|$)/;
+  let reader;
+  async function call(method, path, { token, json, form, anon } = {}) {
+    if (!token && !anon && method === 'GET' && CATALOGUE.test(path)) token = reader ??= await login('lecteur');
     const res = await fetch(base + path, {
       method, body: form ?? (json ? JSON.stringify(json) : undefined),
       headers: { ...(json ? { 'Content-Type': 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },

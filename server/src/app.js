@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
 import { errorHandler } from './lib/http.js';
-import { optionalAuth } from './lib/auth.js';
+import { optionalAuth, requireAuth } from './lib/auth.js';
 import { authRouter, meRouter } from './modules/auth.js';
 import { catalogRouter, favoritesRouter } from './modules/catalog.js';
 import { settingsRouter } from './modules/settings.js';
@@ -59,6 +59,9 @@ export function createApp() {
   app.use('/api/auth', authRouter);
   app.use('/api/me', meRouter);
   app.use('/api/settings', settingsRouter);
+  // Sans connexion Pi, aucune donnée du catalogue n'est servie (en plus de la page de bienvenue côté application).
+  const CATALOGUE = /^\/(categories|courses|products|services|promotions|testimonials)(\/|$)/;
+  app.use('/api', (req, res, next) => (CATALOGUE.test(req.path) ? requireAuth(req, res, next) : next()));
   app.use('/api', catalogRouter);
   app.use('/api/favorites', favoritesRouter);
   app.use('/api/enrollments', enrollmentsRouter);

@@ -324,3 +324,13 @@ test('catalogue de départ : aucune fiche sans photo, chargé une seule fois, mo
   assert.equal(after.images.length, prod.images.length + 1);
   assert.equal((await t.call('PATCH', `/api/admin/products/${prod.id}`, { token: alice, json: { pricePi: 1 } })).status, 403);
 });
+
+test('sans connexion Pi : aucune donnée du catalogue, avec connexion : tout s\'affiche', async () => {
+  for (const u of ['/api/products', '/api/courses', '/api/services', '/api/promotions', '/api/categories', '/api/testimonials', '/api/products/inexistant']) {
+    const r = await t.call('GET', u, { anon: true });
+    assert.equal(r.status, 401, u);
+  }
+  assert.equal((await t.call('GET', '/api/health', { anon: true })).status, 200);
+  assert.equal((await t.call('GET', '/api/settings/public', { anon: true })).status, 200); // nom et logo pour la page de bienvenue
+  assert.equal((await t.call('GET', '/api/products')).status, 200);
+});
