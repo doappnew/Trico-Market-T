@@ -1,3 +1,4 @@
+import LangSwitch from '../components/LangSwitch';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/app';
@@ -21,6 +22,7 @@ export function Profile() {
     <>
       <PageHead title="Profil" />
       <div className="container-x max-w-xl space-y-4 pb-10">
+        <div className="flex items-center justify-between rounded-2xl bg-white p-4 shadow-sm"><span className="text-sm font-semibold text-bark-700">Langue / Language</span><LangSwitch /></div>
         <div className="card flex items-center gap-4 p-5">
           <span className="grid h-14 w-14 place-items-center rounded-full bg-indigo-800 font-display text-2xl text-linen-50">{user.username[0]?.toUpperCase()}</span>
           <div><p className="font-display text-xl">@{user.username}</p><p className="text-sm text-bark-500">Compte Pi · {user.role === 'admin' ? 'Administrateur' : user.role === 'trainer' ? 'Formateur' : 'Client'}</p></div>

@@ -4,6 +4,9 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AppProvider } from './state/app';
 import './index.css';
+import { startTranslator } from './lib/i18n';
+
+startTranslator();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -1,10 +1,11 @@
+import { locale } from './i18n';
 export const fmtPi = (n: number | string | null | undefined) => {
   if (n === null || n === undefined || n === '') return '—';
   const v = Number(n);
-  return `${v.toLocaleString('fr-FR', { maximumFractionDigits: 7 })} π`;
+  return `${v.toLocaleString(locale(), { maximumFractionDigits: 7 })} π`;
 };
-export const fmtDate = (d: string) => new Date(String(d).length === 10 ? d + 'T12:00:00' : d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-export const fmtDateTime = (d: string) => new Date(d).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+export const fmtDate = (d: string) => new Date(String(d).length === 10 ? d + 'T12:00:00' : d).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
+export const fmtDateTime = (d: string) => new Date(d).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
 export const DEPARTMENTS = ['Alibori', 'Atacora', 'Atlantique', 'Borgou', 'Collines', 'Couffo', 'Donga', 'Littoral', 'Mono', 'Ouémé', 'Plateau', 'Zou'];
 

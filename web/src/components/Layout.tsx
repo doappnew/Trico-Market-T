@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../state/app';
 import Logo from './Logo';
 import { inPiBrowser } from '../lib/pi';
+import LangSwitch from './LangSwitch';
 
 const I = ({ d, ...p }: { d: string }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}><path d={d} /></svg>
@@ -39,6 +40,7 @@ export default function Layout() {
             ))}
           </nav>
           <div className="flex items-center gap-1">
+            <span className="mr-1 hidden min-[380px]:inline-flex"><LangSwitch /></span>
             <Link to="/marketing" className="rounded-full p-2.5 text-madder-500 hover:bg-white" aria-label="Offres et actualités"><I d={ICONS.promo} /></Link>
             <Link to="/notifications" className="relative rounded-full p-2.5 text-indigo-800 hover:bg-white" aria-label="Notifications">
               <I d={ICONS.bell} />{unread > 0 && <span className="absolute right-1 top-1 grid h-4 min-w-4 place-items-center rounded-full bg-madder-500 px-1 text-[10px] font-bold text-white">{unread > 9 ? '9+' : unread}</span>}

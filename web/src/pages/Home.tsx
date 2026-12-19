@@ -8,7 +8,7 @@ import { Img, Price, Section } from '../components/ui';
 import { LEVELS } from '../lib/format';
 
 export default function Home() {
-  const { settings } = useApp();
+  const { settings, user } = useApp();
   const courses = useApi<any[]>('/courses');
   const products = useApi<any[]>('/products');
   const services = useApi<any[]>('/services');
@@ -16,24 +16,28 @@ export default function Home() {
   const promos = useApi<any[]>('/promotions');
 
   const adminSlides: Slide[] = (promos.data || []).filter((p) => p.kind === 'carousel').map((p) => ({ key: p.id, title: p.title, subtitle: p.subtitle, image: p.images?.[0], link: p.link, cta: p.ctaLabel || 'Découvrir', seed: p.title }));
-  const slides: Slide[] = [
+  // Le carrousel est entièrement géré par l'administrateur (Administration → Carrousel et offres).
+  // Les diapositives de départ ne s'affichent que tant qu'aucune n'est publiée.
+  const defaultSlides: Slide[] = [
     {
       key: 'welcome', seed: 'hero-weave', image: '/catalogue/boutique-pagnes.jpg', eyebrow: 'Tissage · Tricotage · Transmission', title: settings.appName,
       subtitle: settings.tagline || 'Apprenez, créez et commandez des pièces textiles faites à la main.',
       actions: <><Link to="/learn" className="btn btn-primary">Découvrir nos formations</Link><Link to="/shop" className="btn bg-white/10 text-linen-50 ring-1 ring-white/30 hover:bg-white/20">Voir nos créations</Link></>,
     },
-    ...(adminSlides.length ? adminSlides : [
-      { key: 'd1', seed: 'slide-learn', image: '/catalogue/atelier-couture.jpg', eyebrow: 'Atelier de formation', title: 'Apprenez le tissage et le tricot', subtitle: 'Des modules du débutant à l\'avancé, en atelier avec un formateur.', link: '/learn', cta: 'Voir les formations' },
-      { key: 'd2', seed: 'slide-shop', image: '/catalogue/kanvo.jpg', eyebrow: 'Boutique', title: 'Créations faites main, livrées partout au Bénin', subtitle: 'Tissus, pulls, écharpes, sacs : réglez en π, nous livrons chez vous.', link: '/shop', cta: 'Entrer dans la boutique' },
-      { key: 'd3', seed: 'slide-quote', image: '/catalogue/metier-a-tisser.jpg', eyebrow: 'Sur mesure', title: 'Votre projet, fait par nos artisans', subtitle: 'Demandez un devis, recevez un prix en π, suivez la réalisation.', link: '/services', cta: 'Voir les prestations' },
-    ]),
+    { key: 'd1', seed: 'slide-learn', image: '/catalogue/atelier-couture.jpg', eyebrow: 'Atelier de formation', title: 'Apprenez le tissage et le tricot', subtitle: 'Des modules du débutant à l\'avancé, en atelier avec un formateur.', link: '/learn', cta: 'Voir les formations' },
+    { key: 'd2', seed: 'slide-shop', image: '/catalogue/kanvo.jpg', eyebrow: 'Boutique', title: 'Créations faites main, livrées partout au Bénin', subtitle: 'Tissus, pulls, écharpes, sacs : réglez en π, nous livrons chez vous.', link: '/shop', cta: 'Entrer dans la boutique' },
+    { key: 'd3', seed: 'slide-quote', image: '/catalogue/metier-a-tisser.jpg', eyebrow: 'Sur mesure', title: 'Votre projet, fait par nos artisans', subtitle: 'Demandez un devis, recevez un prix en π, suivez la réalisation.', link: '/services', cta: 'Voir les prestations' },
   ];
+  const slides: Slide[] = adminSlides.length ? adminSlides : defaultSlides;
   const marketing = (promos.data || []).filter((p) => p.kind !== 'carousel');
 
   return (
     <>
       {/* Carrousel d'accueil */}
-      <Carousel slides={slides} />
+      <div className="relative">
+        <Carousel slides={slides} />
+        {user?.role === 'admin' && <Link to="/admin/promotions" data-no-i18n className="absolute right-3 top-3 z-10 rounded-full bg-white/90 px-3 py-1.5 text-xs font-semibold text-indigo-800 shadow">✎ Modifier le carrousel</Link>}
+      </div>
 
       {/* Activités */}
       <Section eyebrow="L'atelier" title="Trois façons de partager notre savoir-faire">

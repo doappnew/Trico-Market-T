@@ -6,7 +6,7 @@ import { LEVELS, fmtPi } from '../lib/format';
 
 const ADMIN_TABS: [string, string][] = [
   ['', 'Tableau de bord'], ['quotes', 'Devis'], ['orders', 'Commandes'], ['enrollments', 'Inscriptions'], ['courses', 'Formations'], ['products', 'Produits'],
-  ['categories', 'Catégories'], ['services', 'Prestations'], ['payments', 'Paiements'], ['users', 'Utilisateurs'], ['testimonials', 'Témoignages'], ['settings', 'Paramètres'], ['promotions', 'Marketing'], ['audit', 'Journal'],
+  ['categories', 'Catégories'], ['services', 'Prestations'], ['payments', 'Paiements'], ['users', 'Utilisateurs'], ['testimonials', 'Témoignages'], ['settings', 'Paramètres'], ['promotions', 'Carrousel et offres'], ['audit', 'Journal'],
 ];
 const TRAINER_TABS = ['courses', 'enrollments'];
 
@@ -15,12 +15,12 @@ const IMG = { key: 'images', label: 'Photos (la première est la photo principal
 export default function Admin() {
   const { user } = useApp();
   if (user?.role !== 'admin' && user?.role !== 'trainer') {
-    return <div className="container-x py-16 text-center"><h1 className="font-display text-2xl">Accès réservé</h1><p className="mt-2 text-bark-500">Cet espace est réservé à l'équipe de l'atelier.</p></div>;
+    return <div data-no-i18n className="container-x py-16 text-center"><h1 className="font-display text-2xl">Accès réservé</h1><p className="mt-2 text-bark-500">Cet espace est réservé à l'équipe de l'atelier.</p></div>;
   }
   const isAdmin = user.role === 'admin';
   const tabs = ADMIN_TABS.filter(([k]) => isAdmin || TRAINER_TABS.includes(k));
   return (
-    <div className="container-x pb-12 pt-6">
+    <div data-no-i18n className="container-x pb-12 pt-6">
       <h1 className="mb-3 font-display text-2xl sm:text-3xl">Administration</h1>
       <div className="-mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         <div className="flex gap-2 pb-1">
@@ -71,13 +71,13 @@ export default function Admin() {
             <Crud title="Prestations" path="/services" titleKey="title" addLabel="Nouvelle prestation" defaults={{ title: '', description: '', images: [], published: false, sortOrder: 0 }}
               fields={[{ key: 'title', label: 'Titre', type: 'text' }, { key: 'description', label: 'Description', type: 'textarea' }, IMG, { key: 'sortOrder', label: 'Ordre d\'affichage', type: 'number', int: true }, { key: 'published', label: 'Publiée', type: 'bool' }]} />} />
           <Route path="promotions" element={
-            <Crud title="Marketing : carrousel, offres, actualités" path="/promotions" titleKey="title" addLabel="Nouvelle publication"
+            <Crud title="Carrousel de l'accueil, offres et actualités" path="/promotions" titleKey="title" addLabel="Nouvelle publication"
               defaults={{ title: '', subtitle: '', kind: 'carousel', images: [], link: '', ctaLabel: '', sortOrder: 0, endsAt: '', published: true }}
               subtitle={(r) => `${{ carousel: 'Carrousel d\'accueil', promo: 'Offre', news: 'Actualité' }[r.kind as string]}${r.endsAt ? ` · jusqu'au ${r.endsAt.slice(0, 10)}` : ''}`}
               fields={[
                 { key: 'kind', label: 'Où l\'afficher ?', type: 'select', options: [['carousel', 'Carrousel en haut de l\'accueil'], ['promo', 'Esplanade marketing : offre'], ['news', 'Esplanade marketing : actualité']] },
                 { key: 'title', label: 'Titre', type: 'text' }, { key: 'subtitle', label: 'Texte court', type: 'text' },
-                { key: 'images', label: 'Image (format paysage conseillé)', type: 'images' },
+                { key: 'images', label: 'Image du carrousel (format paysage 16:9 conseillé)', type: 'images' },
                 { key: 'link', label: 'Lien du bouton', type: 'text', nullable: true, hint: 'Page interne (/shop, /learn, /services, /marketing) ou lien https://…' },
                 { key: 'ctaLabel', label: 'Texte du bouton', type: 'text' }, { key: 'sortOrder', label: 'Ordre (petit = en premier)', type: 'number', int: true },
                 { key: 'endsAt', label: 'Fin de l\'offre (facultatif)', type: 'date', nullable: true }, { key: 'published', label: 'Publié', type: 'bool' },

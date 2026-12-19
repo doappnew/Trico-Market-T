@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../state/app';
 import { inPiBrowser } from '../lib/pi';
+import LangSwitch from '../components/LangSwitch';
 
 /** Première page : présentation et connexion avec Pi (seul moyen de se connecter). */
 export default function Welcome() {
@@ -12,6 +13,7 @@ export default function Welcome() {
     <main className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden bg-indigo-900 px-6 py-10 text-center">
       <img src="/catalogue/boutique-pagnes.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-indigo-900/70 via-indigo-900/80 to-indigo-900" />
+      <div className="absolute right-4 top-4"><LangSwitch light /></div>
       <img src="/logo-192.png" width={144} height={144} alt="" className="rounded-full shadow-2xl ring-4 ring-ochre-300/60" />
       <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-ochre-300">Bienvenue</p>
       <h1 className="mt-2 font-display text-4xl font-semibold leading-tight !text-linen-50">{settings.appName}</h1>
