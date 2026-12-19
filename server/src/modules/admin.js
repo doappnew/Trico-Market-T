@@ -11,7 +11,7 @@ import { DEFAULT_SETTINGS } from '../lib/util.js';
 
 export const adminRouter = Router();
 
-const img = z.string().max(500).regex(/^(\/api\/files\/[0-9a-f-]{36}|https:\/\/[^\s]+)$/, 'image invalide');
+const img = z.string().max(500).regex(/^(\/api\/files\/[0-9a-f-]{36}|\/catalogue\/[a-z0-9-]+\.(jpg|png|webp)|https:\/\/[^\s]+)$/, 'image invalide');
 const images = z.array(img).max(10);
 const uuidOrNull = z.string().uuid().nullable();
 

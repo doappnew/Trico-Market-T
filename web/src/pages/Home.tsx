@@ -18,14 +18,14 @@ export default function Home() {
   const adminSlides: Slide[] = (promos.data || []).filter((p) => p.kind === 'carousel').map((p) => ({ key: p.id, title: p.title, subtitle: p.subtitle, image: p.images?.[0], link: p.link, cta: p.ctaLabel || 'Découvrir', seed: p.title }));
   const slides: Slide[] = [
     {
-      key: 'welcome', seed: 'hero-weave', eyebrow: 'Tissage · Tricotage · Transmission', title: settings.appName,
+      key: 'welcome', seed: 'hero-weave', image: '/catalogue/boutique-pagnes.jpg', eyebrow: 'Tissage · Tricotage · Transmission', title: settings.appName,
       subtitle: settings.tagline || 'Apprenez, créez et commandez des pièces textiles faites à la main.',
       actions: <><Link to="/learn" className="btn btn-primary">Découvrir nos formations</Link><Link to="/shop" className="btn bg-white/10 text-linen-50 ring-1 ring-white/30 hover:bg-white/20">Voir nos créations</Link></>,
     },
     ...(adminSlides.length ? adminSlides : [
-      { key: 'd1', seed: 'slide-learn', eyebrow: 'Atelier de formation', title: 'Apprenez le tissage et le tricot', subtitle: 'Des modules du débutant à l\'avancé, en atelier avec un formateur.', link: '/learn', cta: 'Voir les formations' },
-      { key: 'd2', seed: 'slide-shop', eyebrow: 'Boutique', title: 'Créations faites main, livrées partout au Bénin', subtitle: 'Tissus, pulls, écharpes, sacs : réglez en π, nous livrons chez vous.', link: '/shop', cta: 'Entrer dans la boutique' },
-      { key: 'd3', seed: 'slide-quote', eyebrow: 'Sur mesure', title: 'Votre projet, fait par nos artisans', subtitle: 'Demandez un devis, recevez un prix en π, suivez la réalisation.', link: '/services', cta: 'Voir les prestations' },
+      { key: 'd1', seed: 'slide-learn', image: '/catalogue/atelier-couture.jpg', eyebrow: 'Atelier de formation', title: 'Apprenez le tissage et le tricot', subtitle: 'Des modules du débutant à l\'avancé, en atelier avec un formateur.', link: '/learn', cta: 'Voir les formations' },
+      { key: 'd2', seed: 'slide-shop', image: '/catalogue/kanvo.jpg', eyebrow: 'Boutique', title: 'Créations faites main, livrées partout au Bénin', subtitle: 'Tissus, pulls, écharpes, sacs : réglez en π, nous livrons chez vous.', link: '/shop', cta: 'Entrer dans la boutique' },
+      { key: 'd3', seed: 'slide-quote', image: '/catalogue/metier-a-tisser.jpg', eyebrow: 'Sur mesure', title: 'Votre projet, fait par nos artisans', subtitle: 'Demandez un devis, recevez un prix en π, suivez la réalisation.', link: '/services', cta: 'Voir les prestations' },
     ]),
   ];
   const marketing = (promos.data || []).filter((p) => p.kind !== 'carousel');
@@ -44,7 +44,7 @@ export default function Home() {
             ['Faire sur mesure', 'Décrivez votre projet, recevez un devis en π, puis suivez la fabrication.', '/services', 'Demander un devis'],
           ].map(([t, d, to, cta], i) => (
             <Link key={t} to={to} className="card group overflow-hidden transition hover:-translate-y-0.5">
-              <div className="h-28"><TextileArt seed={`act-${i}`} /></div>
+              <div className="h-32"><img src={['/catalogue/metier-a-tisser.jpg', '/catalogue/pagnes-rayes-empiles.jpg', '/catalogue/croquis-creation.jpg'][i]} alt="" loading="lazy" className="h-full w-full object-cover" /></div>
               <div className="p-5"><h3 className="font-display text-xl">{t}</h3><p className="mt-1 text-sm text-bark-500">{d}</p><p className="mt-3 text-sm font-semibold text-madder-500 group-hover:underline">{cta} →</p></div>
             </Link>
           ))}
@@ -125,7 +125,7 @@ export default function Home() {
       {/* L'atelier */}
       <Section eyebrow="À propos" title={`L'atelier ${settings.appName}`}>
         <div className="grid items-center gap-6 md:grid-cols-2">
-          <div className="h-56 overflow-hidden rounded-2xl shadow-card"><TextileArt seed="atelier" variant="diamond" /></div>
+          <div className="h-56 overflow-hidden rounded-2xl shadow-card"><img src="/catalogue/atelier-couture.jpg" alt="" loading="lazy" className="h-full w-full object-cover" /></div>
           <div><p className="text-lg leading-relaxed text-bark-700">{settings.about}</p><p className="mt-3 text-bark-500">Chaque pièce est pensée, tissée ou tricotée à la main, et chaque formation transmet un métier vivant.</p></div>
         </div>
       </Section>

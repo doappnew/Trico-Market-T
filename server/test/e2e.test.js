@@ -89,7 +89,7 @@ test('commande boutique : stock réservé, paiement vérifié, idempotence, pas 
 });
 
 test('commande boutique : la localisation de livraison est obligatoire et valide', async () => {
-  const hat = (await getProducts()).find((p) => p.name.startsWith('Bonnet'));
+  const hat = (await getProducts()).find((p) => p.name.startsWith('Chemin'));
   const items = [{ productId: hat.id, qty: 1 }];
   assert.equal((await t.call('POST', '/api/orders', { token: bob, json: { items } })).status, 400);
   assert.equal((await t.call('POST', '/api/orders', { token: bob, json: { items, delivery: { ...DELIVERY, department: 'Paris' } } })).status, 400);
@@ -102,7 +102,7 @@ test('commande boutique : la localisation de livraison est obligatoire et valide
 });
 
 test('stock insuffisant, annulation et remise en stock', async () => {
-  const bag = (await getProducts()).find((p) => p.name.startsWith('Sac'));
+  const bag = (await getProducts()).find((p) => p.name.startsWith('Sets'));
   const tooMany = await t.call('POST', '/api/orders', { token: bob, json: { delivery: DELIVERY, items: [{ productId: bag.id, qty: bag.stockQty + 1 }] } });
   assert.equal(tooMany.status, 409);
   const o = await t.call('POST', '/api/orders', { token: bob, json: { delivery: DELIVERY, items: [{ productId: bag.id, qty: 1 }] } });
@@ -112,7 +112,7 @@ test('stock insuffisant, annulation et remise en stock', async () => {
 });
 
 test('intent : une seule tentative ouverte (pas de doublon)', async () => {
-  const hat = (await getProducts()).find((p) => p.name.startsWith('Bonnet'));
+  const hat = (await getProducts()).find((p) => p.name.startsWith('Chemin'));
   const o = await t.call('POST', '/api/orders', { token: bob, json: { delivery: DELIVERY, items: [{ productId: hat.id, qty: 1 }] } });
   const a = await t.call('POST', '/api/payments/intent', { token: bob, json: { kind: 'order', id: o.data.id } });
   const b = await t.call('POST', '/api/payments/intent', { token: bob, json: { kind: 'order', id: o.data.id } });
@@ -128,7 +128,7 @@ test('intent : une seule tentative ouverte (pas de doublon)', async () => {
 });
 
 test('paiement incomplet : repris à la reconnexion (transaction déjà signée)', async () => {
-  const hat = (await getProducts()).find((p) => p.name.startsWith('Bonnet'));
+  const hat = (await getProducts()).find((p) => p.name.startsWith('Chemin'));
   const o = await t.call('POST', '/api/orders', { token: alice, json: { delivery: DELIVERY, items: [{ productId: hat.id, qty: 1 }] } });
   const intent = await t.call('POST', '/api/payments/intent', { token: alice, json: { kind: 'order', id: o.data.id } });
   const piId = t.mock.create({ username: 'alice', amount: intent.data.amount, metadata: { paymentRef: intent.data.paymentRef } });
@@ -264,7 +264,8 @@ test('administration : produits, validation, suppression, statistiques, paramèt
 });
 
 test('marketing : carrousel et promotions gérés par l\'administrateur', async () => {
-  assert.equal((await t.call('GET', '/api/promotions')).data.length, 0);
+  const promos0 = (await t.call('GET', '/api/promotions')).data.length;
+  assert.ok(promos0 >= 5, 'le carrousel de départ est rempli');
   assert.equal((await t.call('POST', '/api/admin/promotions', { token: alice, json: { title: 'x' } })).status, 403);
   assert.equal((await t.call('POST', '/api/admin/promotions', { token: admin, json: { title: 'Piège', link: 'javascript:alert(1)' } })).status, 400);
   const a = await t.call('POST', '/api/admin/promotions', { token: admin, json: { title: 'Soldes de saison', kind: 'carousel', link: '/shop', ctaLabel: 'Voir', images: [], published: true } });
@@ -272,8 +273,9 @@ test('marketing : carrousel et promotions gérés par l\'administrateur', async 
   const old = await t.call('POST', '/api/admin/promotions', { token: admin, json: { title: 'Offre terminée', kind: 'promo', endsAt: '2020-01-01', images: [], published: true } });
   const hidden = await t.call('POST', '/api/admin/promotions', { token: admin, json: { title: 'Brouillon', kind: 'news', images: [], published: false } });
   const pub = (await t.call('GET', '/api/promotions')).data;
-  assert.deepEqual(pub.map((x) => x.title), ['Soldes de saison']);
-  assert.equal(pub[0].kind, 'carousel');
+  assert.equal(pub.length, promos0 + 1);
+  assert.ok(pub.some((x) => x.title === 'Soldes de saison' && x.kind === 'carousel'));
+  assert.ok(!pub.some((x) => x.title === 'Offre terminée' || x.title === 'Brouillon'));
   assert.equal((await t.call('DELETE', `/api/admin/promotions/${hidden.data.id}`, { token: admin })).status, 200);
   assert.equal((await t.call('DELETE', `/api/admin/promotions/${old.data.id}`, { token: admin })).status, 200);
 });
@@ -299,4 +301,26 @@ test('téléversement : seules les vraies images sont acceptées', async () => {
   assert.equal(file.headers.get('content-type'), 'image/png');
   assert.equal((await t.call('POST', '/api/uploads', { token: alice, form: mk(Buffer.from('<script>alert(1)</script>'), 'x.png', 'image/png') })).status, 400);
   assert.equal((await t.call('POST', '/api/uploads', { form: mk(png, 'a.png', 'image/png') })).status, 401);
+});
+
+test('catalogue de départ : aucune fiche sans photo, chargé une seule fois, modifiable par l\'administrateur', async () => {
+  const { seedCatalogue, PRODUCTS, SERVICES, COURSES, PROMOS } = await import('../src/db/catalogue.js');
+  const lists = await Promise.all(['/api/products', '/api/services', '/api/courses', '/api/promotions'].map((u) => t.call('GET', u)));
+  const expected = [PRODUCTS.map((x) => x[0]), SERVICES.map((x) => x[0]), COURSES.map((x) => x[0]), PROMOS.map((x) => x[0])];
+  lists.forEach((r, i) => {
+    assert.equal(r.status, 200);
+    for (const name of expected[i]) {
+      const x = r.data.find((y) => (y.name || y.title) === name);
+      assert.ok(x, `fiche absente : ${name}`);
+      assert.ok(x.images?.length > 0 && x.images[0].startsWith('/catalogue/'), `photo manquante : ${name}`);
+    }
+  });
+  assert.equal(await seedCatalogue(), false); // ne recharge jamais par-dessus les modifications
+  const prod = lists[0].data.find((p) => p.name === PRODUCTS[0][0]);
+  const up = await t.call('PATCH', `/api/admin/products/${prod.id}`, { token: admin, json: { pricePi: 99, images: ['/api/files/00000000-0000-0000-0000-000000000000', ...prod.images] } });
+  assert.equal(up.status, 200);
+  const after = (await getProducts()).find((p) => p.id === prod.id);
+  assert.equal(after.pricePi, 99);
+  assert.equal(after.images.length, prod.images.length + 1);
+  assert.equal((await t.call('PATCH', `/api/admin/products/${prod.id}`, { token: alice, json: { pricePi: 1 } })).status, 403);
 });

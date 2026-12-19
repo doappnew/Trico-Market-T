@@ -17,8 +17,10 @@ export default function ImageUploader({ value, onChange, max = 6, label = 'Ajout
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {value.map((u) => (
+        {value.map((u, i) => (
           <div key={u} className="relative h-20 w-20 overflow-hidden rounded-xl border border-linen-300">
+            {i === 0 && value.length > 1 && <span className="absolute bottom-0 left-0 right-0 bg-indigo-900/80 py-0.5 text-center text-[10px] text-white">Principale</span>}
+            {i > 0 && <button type="button" onClick={() => onChange([u, ...value.filter((x) => x !== u)])} className="absolute bottom-0 left-0 right-0 bg-white/90 py-0.5 text-center text-[10px] text-indigo-800">★ Principale</button>}
             <img src={u} alt="" className="h-full w-full object-cover" />
             <button type="button" onClick={() => onChange(value.filter((x) => x !== u))} className="absolute right-0.5 top-0.5 grid h-6 w-6 place-items-center rounded-full bg-indigo-900/80 text-white" aria-label="Retirer">×</button>
           </div>
