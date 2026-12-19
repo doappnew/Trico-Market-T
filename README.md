@@ -28,7 +28,7 @@ Prérequis : Node 20+ (22 conseillé), PostgreSQL 14+.
 cp .env.example .env            # puis renseigner DATABASE_URL, JWT_SECRET…
 npm --prefix server install && npm --prefix web install
 npm run migrate                 # crée les tables
-npm run seed                    # (facultatif) catalogue de démonstration
+npm run seed                    # (facultatif) catalogue de départ avec photos : il se charge déjà tout seul au premier démarrage
 npm --prefix web run build
 ALLOW_DEV_LOGIN=true npm start  # http://localhost:3000
 ```
@@ -40,7 +40,7 @@ Tests : `TEST_DATABASE_URL=postgres://… npm test` (base **jetable**, elle est 
 ## Déploiement : Supabase + Render
 1. **Supabase** : créer un projet, puis *Project Settings → Database → Connection string* et copier la chaîne de connexion (mode *Session pooler*). Elle sert de `DATABASE_URL`. Les tables sont créées au démarrage du serveur (migrations) avec la sécurité RLS activée (l'accès se fait uniquement par le serveur).
 2. **Render** : *New → Blueprint* sur ce dépôt (`render.yaml`), ou *Web Service* manuel (build `npm run build`, start `npm start`, Node 22). Renseigner les variables du fichier `.env.example`. **Ne jamais utiliser « Rollback »** de Render : il restaure aussi d'anciennes variables d'environnement.
-3. Après le premier démarrage : *Administration → Paramètres*, ajouter produits, formations et prestations (ou `npm run seed` une fois, depuis le Shell Render, pour un catalogue de démonstration à supprimer ensuite).
+3. Après le premier démarrage, le catalogue de départ (produits, prestations, formations, carrousel, avec photos) est déjà en place. Dans *Administration*, modifiez photos, prix et textes, ou ajoutez vos propres produits.
 4. L'offre gratuite de Render s'endort : la première requête peut prendre ~50 s.
 
 ## Configuration Pi Developer Portal (testnet d'abord)
