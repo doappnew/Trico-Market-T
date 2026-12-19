@@ -2,6 +2,8 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import Layout, { RequireAuth } from './components/Layout';
 import { Spinner } from './components/ui';
+import Welcome from './pages/Welcome';
+import { useApp } from './state/app';
 import Home from './pages/Home';
 import { LearnList, CourseDetail } from './pages/Learn';
 import { ShopList, ProductDetail, Cart } from './pages/Shop';
@@ -16,7 +18,13 @@ const Admin = lazy(() => import('./admin/Admin'));
 
 function ScrollTop() { const { pathname } = useLocation(); useEffect(() => { window.scrollTo(0, 0); }, [pathname]); return null; }
 
+// Pages visibles sans connexion (exigées pour la validation de l'app par Pi)
+const PUBLIC_PATHS = ['/confidentialite', '/conditions'];
+
 export default function App() {
+  const { user, ready } = useApp();
+  const { pathname } = useLocation();
+  if (!user && !PUBLIC_PATHS.includes(pathname)) return ready ? <Welcome /> : <div className="grid min-h-screen place-items-center bg-linen-100"><Spinner /></div>;
   return (
     <>
       <ScrollTop />

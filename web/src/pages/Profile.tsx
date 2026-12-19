@@ -8,9 +8,9 @@ import { Empty, Field, PageHead, Spinner } from '../components/ui';
 
 export function Profile() {
   const { user, setUser, logout, toast } = useApp();
-  const [f, setF] = useState({ displayName: '', email: '', phone: '', city: '' });
+  const [f, setF] = useState({ displayName: '', phone: '', city: '' });
   const [busy, setBusy] = useState(false);
-  useEffect(() => { if (user) setF({ displayName: user.displayName || '', email: user.email || '', phone: user.phone || '', city: user.city || '' }); }, [user]);
+  useEffect(() => { if (user) setF({ displayName: user.displayName || '', phone: user.phone || '', city: user.city || '' }); }, [user]);
   if (!user) return null;
   const save = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true);
@@ -27,7 +27,6 @@ export function Profile() {
         </div>
         <form onSubmit={save} className="card space-y-4 p-5">
           <Field label="Nom affiché"><input className="input" value={f.displayName} onChange={set('displayName')} maxLength={80} /></Field>
-          <Field label="E-mail"><input className="input" type="email" value={f.email} onChange={set('email')} /></Field>
           <Field label="Téléphone"><input className="input" inputMode="tel" value={f.phone} onChange={set('phone')} /></Field>
           <Field label="Ville"><input className="input" value={f.city} onChange={set('city')} /></Field>
           <button className="btn btn-primary w-full" disabled={busy}>Enregistrer</button>
