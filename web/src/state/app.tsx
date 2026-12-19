@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, ReactNode } from 'react';
 import { api, getToken, setToken, setUnauthorizedHandler } from '../lib/api';
-import { piAuthenticate, flushIncompletePayments, hasPi } from '../lib/pi';
+import { piAuthenticate, flushIncompletePayments, inPiBrowser } from '../lib/pi';
 
 export type User = { id: string; username: string; displayName: string | null; email: string | null; phone: string | null; city: string | null; role: 'client' | 'trainer' | 'admin' };
 export type Settings = { appName: string; tagline: string; about: string; contactEmail: string; contactPhone: string; contactAddress: string; facebookUrl: string; whatsapp: string; quoteFeePi: string; piNetwork?: string };
@@ -64,8 +64,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (getToken()) {
         try { const r = await api.get('/me'); setUserState(r.user); refreshUnread(); setReady(true); return; } catch { setToken(null); }
       }
-      if (hasPi()) await login();
-      setReady(true);
+      setReady(true); // ne jamais bloquer l'affichage sur la connexion Pi
+      if (inPiBrowser()) login();
     })();
     // eslint-disable-next-line
   }, []);

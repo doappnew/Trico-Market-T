@@ -3,6 +3,8 @@ import { api } from './api';
 declare global { interface Window { Pi?: any } }
 
 export const hasPi = () => typeof window !== 'undefined' && !!window.Pi;
+/** Vrai seulement dans le Pi Browser (le script du SDK se charge aussi dans Chrome, où la connexion ne répond jamais). */
+export const inPiBrowser = () => typeof navigator !== 'undefined' && /PiBrowser/i.test(navigator.userAgent) && hasPi();
 
 let inited = false;
 function init() {
@@ -26,7 +28,10 @@ export const flushIncompletePayments = async () => {
 export async function piAuthenticate(): Promise<string> {
   if (!hasPi()) throw new Error('Ouvrez cette application dans le Pi Browser pour vous connecter.');
   init();
-  const auth = await window.Pi.authenticate(['username', 'payments'], (payment: any) => { pendingIncomplete.push(payment); });
+  const auth: any = await Promise.race([
+    window.Pi.authenticate(['username', 'payments'], (payment: any) => { pendingIncomplete.push(payment); }),
+    new Promise((_, reject) => setTimeout(() => reject(new Error('La connexion Pi ne répond pas. Ouvrez l\'application dans le Pi Browser et réessayez.')), 60_000)),
+  ]);
   return auth.accessToken;
 }
 

@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useApp } from '../state/app';
 import Logo from './Logo';
+import { inPiBrowser } from '../lib/pi';
 
 const I = ({ d, ...p }: { d: string }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...p}><path d={d} /></svg>
@@ -105,7 +106,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
 }
 
 export function LoginCard({ onLogin }: { onLogin: () => Promise<boolean> }) {
-  const hasPi = typeof window !== 'undefined' && !!window.Pi;
+  const hasPi = inPiBrowser();
   return (
     <div className="container-x py-16">
       <div className="card mx-auto max-w-md p-8 text-center">
