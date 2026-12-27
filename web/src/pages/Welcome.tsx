@@ -16,7 +16,7 @@ export default function Welcome() {
       <div className="absolute right-4 top-4"><LangSwitch light /></div>
       <img src="/logo-192.png" width={144} height={144} alt="" className="rounded-full shadow-2xl ring-4 ring-ochre-300/60" />
       <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-ochre-300">Bienvenue</p>
-      <h1 className="mt-2 font-display text-4xl font-semibold leading-tight !text-linen-50">{settings.appName}</h1>
+      <h1 className="mt-2 font-display text-2xl font-semibold leading-tight !text-linen-50">{settings.appName}</h1>
       <p className="mt-3 max-w-xs text-lg text-linen-200">{settings.tagline || 'Tissage, tricotage et formations'}</p>
       <ul className="mt-6 flex flex-wrap justify-center gap-2 text-sm text-linen-100">
         {['Boutique', 'Prestations sur devis', 'Formations'].map((t) => <li key={t} className="rounded-full bg-white/10 px-3 py-1 ring-1 ring-white/20">{t}</li>)}
