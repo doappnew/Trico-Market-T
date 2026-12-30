@@ -1,3 +1,4 @@
+import { TestReceive } from '../components/TestReceive'; // TEST-RECEIVE (testnet)
 import LangSwitch from '../components/LangSwitch';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -27,6 +28,7 @@ export function Profile() {
           <span className="grid h-14 w-14 place-items-center rounded-full bg-indigo-800 font-display text-2xl text-linen-50">{user.username[0]?.toUpperCase()}</span>
           <div><p className="font-display text-xl">@{user.username}</p><p className="text-sm text-bark-500">Compte Pi · {user.role === 'admin' ? 'Administrateur' : user.role === 'trainer' ? 'Formateur' : 'Client'}</p></div>
         </div>
+        <TestReceive /> {/* TEST-RECEIVE (testnet) */}
         <form onSubmit={save} className="card space-y-4 p-5">
           <Field label="Nom affiché"><input className="input" value={f.displayName} onChange={set('displayName')} maxLength={80} /></Field>
           <Field label="Téléphone"><input className="input" inputMode="tel" value={f.phone} onChange={set('phone')} /></Field>

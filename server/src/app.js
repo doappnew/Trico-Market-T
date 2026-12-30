@@ -16,6 +16,7 @@ import { quotesRouter } from './modules/quotes.js';
 import { paymentsRouter } from './modules/payments.js';
 import { notificationsRouter, messagesRouter, uploadsRouter, filesRouter } from './modules/social.js';
 import { adminRouter } from './modules/admin.js';
+import { testReceiveRouter } from './modules/testReceive.js'; // TEST-RECEIVE (testnet)
 
 export function createApp() {
   const app = express();
@@ -73,6 +74,7 @@ export function createApp() {
   app.use('/api/uploads', uploadsRouter);
   app.use('/api/files', filesRouter);
   app.use('/api/admin', adminRouter);
+  app.use('/api/test-receive', testReceiveRouter()); // TEST-RECEIVE (testnet)
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Route inconnue.' }));
 
   // Validation de domaine Pi Developer Portal

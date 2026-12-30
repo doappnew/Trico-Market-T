@@ -64,3 +64,15 @@ Configuration séparée : app Mainnet avec son URL vérifiée, son portefeuille 
 - **Migrations** : un lanceur SQL simple (`server/src/db/migrations`) remplace un ORM.
 - **Cours vidéo, certificats, commissions, livraison, fidélité** : prévus par le schéma et l'architecture (champs vidéo et supports déjà présents sur les formations), non développés.
 - Les notifications sont dans l'application (pas de notification push ni d'e-mail).
+
+## Test de réception (Testnet uniquement)
+
+L'application envoie quelques Test-Pi (paiement App → Utilisateur) à 5 pionniers au maximum, une fois par compte. **Cette fonction n'existe que dans la version Testnet.** Elle est éteinte par défaut.
+
+Prérequis côté Pi : URL de l'application validée dans le Developer Portal, portefeuille de l'application créé sur **Testnet** et approvisionné en Test-Pi, `PI_API_KEY` de cette application.
+
+Variables Render : `TEST_RECEIVE_ENABLED=1`, `WALLET_PRIVATE_SEED` (secret, à saisir vous-même dans Render, jamais dans un chat ni un fichier), `TEST_RECEIVE_AMOUNT` (facultatif, 0,1 par défaut, 1 au maximum).
+
+Un envoi au résultat incertain passe en `a_verifier` et n'est jamais renvoyé automatiquement : vérifier la transaction sur https://blockexplorer.minepi.com/testnet puis traiter à la main dans la table `test_receive_claims`.
+
+Retrait : supprimer `server/src/modules/testReceive.js`, `server/src/db/migrations/003_test_receive.sql` (ou laisser les tables), `web/src/components/TestReceive.tsx`, les tests, et les lignes marquées `TEST-RECEIVE` dans `app.js`, `index.js` et `Profile.tsx`.
